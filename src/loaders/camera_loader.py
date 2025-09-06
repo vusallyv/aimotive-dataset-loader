@@ -36,7 +36,8 @@ class CameraData:
         self.right_camera = CameraDataItem('right_cam', right_img, camera_params_by_sensor['F_CTCAM_R'])
 
         self.index = 0
-        self.items = [self.front_wide_camera, self.front_narrow_camera, self.left_camera, self.right_camera]
+        self.items = [self.front_narrow_camera]
+        # self.items = [self.front_wide_camera, self.front_narrow_camera, self.left_camera, self.right_camera]
 
     def __iter__(self):
         return self

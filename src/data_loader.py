@@ -12,9 +12,10 @@ class DataItem:
         annotations: Annotation instance
         camera_data: CameraData instance
     """
-    def __init__(self, annotations: Annotation, camera_data: CameraData):
+    def __init__(self, annotations: Annotation, camera_data: CameraData, frame_id: str):
         self.annotations = annotations
         self.camera_data = camera_data
+        self.frame_id = frame_id
 
 
 class DataLoader:
@@ -47,7 +48,7 @@ class DataLoader:
         annotations = Annotation(path)
         camera_data = load_camera_data(data_folder, frame_id)
 
-        return DataItem(annotations,  camera_data)
+        return DataItem(annotations,  camera_data, f"F_LONGRANGECAM_C_{frame_id}")
 
     def get_directory(self, path: str) -> str:
         """
@@ -79,5 +80,3 @@ class DataLoader:
         frame_id = frame_id.split('_')[1]
 
         return frame_id
-
-
